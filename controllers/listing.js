@@ -82,3 +82,8 @@ module.exports.updateListing =  wrapAsync(async (req, res) => {
   req.flash("success", "Listing Deleted!");
   res.redirect("/listings");
 };
+
+module.exports.myListings = async (req, res) => {
+  const myListings = await Listing.find({ owner: req.user._id });
+  res.render("listings/myListings.ejs", { myListings });
+};

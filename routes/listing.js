@@ -26,6 +26,10 @@ router
 // NEW
 router.get("/new", isLoggedIn, listingController.renderNewForm);
 
+// MY LISTINGS
+
+router.get("/my-listings", isLoggedIn, wrapAsync(listingController.myListings));
+
 // SHOW + UPDATE + DELETE
 router
   .route("/:id")
