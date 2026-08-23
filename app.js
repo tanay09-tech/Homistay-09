@@ -27,6 +27,8 @@ const User = require("./models/user.js");
 
 const MONGO_URL = process.env.ATLASDB_URL;
 
+const { MongoStore } = require("connect-mongo");
+
 
 main()
   .then(() => {
@@ -47,7 +49,20 @@ app.use(methodOverride("_method"));
 app.engine('ejs',ejsMate);
 app.use(express.static(path.join(__dirname, "public")));
 
+const store = MongoStore.create({
+  mongoUrl: process.env.ATLASDB_URL,
+  crypto: {
+    secret: process.env.SECRET,
+  },
+  touchAfter: 24 * 3600,
+});
+
+store.on("error", (err) => {
+  console.log("SESSION STORE ERROR", err);
+});
+
 const sessionOptions = {
+  store,
   secret: process.env.SECRET,
   resave: false,
   saveUninitialized: true,
